@@ -1,2 +1,41 @@
+# ── Secrets ───────────────────────────────────────────────────
 .env
-    
+
+# ── Data files (too large / regenerated each run) ─────────────
+data/
+*.csv
+
+# ── AI model cache (huge — up to 2GB, redownloads automatically) ──
+.cache/
+models/
+*.bin
+*.safetensors
+*.h5
+
+# ── Python bytecode ───────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+
+# ── Virtual environments ──────────────────────────────────────
+venv/
+.venv/
+env/
+
+# ── IDE settings ──────────────────────────────────────────────
+.idea/
+.vscode/
+*.code-workspace
+
+# ── OS junk ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Jupyter notebooks checkpoints ─────────────────────────────
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+logs/
