@@ -9,6 +9,9 @@ How it works:
   2. For each ticker, we download the last 30 days of price data.
   3. We save each stock's data as a separate CSV file inside the /data folder.
 """
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 import yfinance as yf      # for downloading stock data
 import pandas as pd        # for handling and saving data as tables

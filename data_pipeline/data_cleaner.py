@@ -76,7 +76,10 @@ def clean_stock_file(filepath: str) -> pd.DataFrame | None:
       h) Return the cleaned DataFrame
     """
     try:
-        df = pd.read_csv(filepath)
+        # yfinance now writes 2 junk header rows (original header + ticker-name row)
+        # We skip both and manually assign the correct column names
+        df = pd.read_csv(filepath, skiprows=2, header=None,
+                         names=["date","close","high","low","open","volume","ticker"])
 
         if df.empty:
             print_warn(f"Empty file, skipping: {filepath}")
@@ -282,7 +285,7 @@ def clean_news_file(filepath: str) -> pd.DataFrame | None:
                 df["published_at"], errors="coerce", utc=True
             )
             df["published_at"] = df["published_at"].dt.strftime("%Y-%m-%d %H:%M")
-            df["published_at"].fillna("unknown", inplace=True)
+            df["published_at"] = df["published_at"].fillna("unknown")
 
         # ── f) Drop duplicate titles ──────────────────────────────────────────
         before = len(df)
