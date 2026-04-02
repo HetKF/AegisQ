@@ -17,7 +17,7 @@ How it works:
 """
 import sys
 sys.stdout.reconfigure(encoding="utf-8")
-
+import pandas as pd
 import json
 import numpy as np
 from pathlib import Path
